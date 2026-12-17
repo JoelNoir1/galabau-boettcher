@@ -96,7 +96,11 @@ INSTA_CROPS = {
     ("termin sichern.jpg", "zaunbau-clean"): ((0.08, 0.32, 0.70, 0.68), (480, 800)),
     # Zaun: enger auf den Doppelstabmattenzaun, der fruehere Ausschnitt zeigte
     # ueberwiegend den Bodenstreifen. Textfrei zwischen Schriftzug und Wasserzeichen.
-    ("ZAUNBAU1.jpg", "zaunbau-dsm"): ((0.00, 0.490, 0.36, 0.8275), (480, 800)),
+    # Textfreies Band liegt zwischen 47,9 % (Ende Schriftzug) und 87,1 %
+    # (Beginn Wasserzeichen). Eng an der linken Kante, weil der Zaun dort am
+    # groessten im Bild steht; weiter rechts nimmt der Bodenstreifen ueberhand.
+    # Mehr als 336 px Breite gibt der textfreie Bereich nicht her.
+    ("ZAUNBAU1.jpg", "zaunbau-dsm"): ((0.00, 0.485, 0.28, 0.7475), (336, 480)),
     # Dachpflege: auf Dachkante und Leiter statt auf die ganze Hausfassade.
     # Die Dachflaeche selbst ist im Original nicht zu sehen (Aufnahme vom Boden).
     ("1.jpg", "dachpflege-clean"): ((0.26, 0.272, 0.60, 0.5908), (480, 800)),
