@@ -94,8 +94,12 @@ def responsive(name: str, slug: str) -> None:
 INSTA_CROPS = {
     # Datei, Ziel-Slug, Ausschnitt, Ausgabebreiten
     ("termin sichern.jpg", "zaunbau-clean"): ((0.08, 0.32, 0.70, 0.68), (480, 800)),
-    ("ZAUNBAU1.jpg", "zaunbau-dsm"): ((0.00, 0.495, 0.55, 0.855), (480, 800, 1200)),
-    ("1.jpg", "dachpflege-clean"): ((0.02, 0.30, 0.80, 0.82), (480, 800, 1200)),
+    # Zaun: enger auf den Doppelstabmattenzaun, der fruehere Ausschnitt zeigte
+    # ueberwiegend den Bodenstreifen. Textfrei zwischen Schriftzug und Wasserzeichen.
+    ("ZAUNBAU1.jpg", "zaunbau-dsm"): ((0.00, 0.490, 0.36, 0.8275), (480, 800)),
+    # Dachpflege: auf Dachkante und Leiter statt auf die ganze Hausfassade.
+    # Die Dachflaeche selbst ist im Original nicht zu sehen (Aufnahme vom Boden).
+    ("1.jpg", "dachpflege-clean"): ((0.26, 0.272, 0.60, 0.5908), (480, 800)),
 }
 
 
