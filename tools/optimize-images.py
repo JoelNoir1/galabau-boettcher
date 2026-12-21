@@ -86,34 +86,32 @@ def responsive(name: str, slug: str) -> None:
         save_all(sq, f"{slug}-sq-{SQUARE}")
 
 
-# Instagram-Posts mit eingebranntem Werbetext: Schriftzug oben, Claim bzw.
-# Logo-Wasserzeichen unten. Dazwischen liegt jeweils ein textfreies Band mit
-# dem eigentlichen Motiv - genau das wird fuer die Website ausgeschnitten.
-# (left, top, right, bottom) als Anteil der Bildkanten.
-# Ersetzen, sobald die Originalfotos ohne Overlay vorliegen.
-INSTA_CROPS = {
+# Zugeschnittene Motive. (left, top, right, bottom) als Anteil der Bildkanten.
+# Zwei Gruende fuer einen Zuschnitt:
+#  1. Instagram-Posts mit eingebranntem Werbetext (Schriftzug oben, Logo unten) -
+#     genutzt wird das textfreie Band dazwischen. Ersetzen, sobald die Originale
+#     ohne Overlay vorliegen.
+#  2. Bildaufbau fuer das Kartenformat 4:5.
+ZUSCHNITTE = {
     # Datei, Ziel-Slug, Ausschnitt, Ausgabebreiten
     ("termin sichern.jpg", "zaunbau-clean"): ((0.08, 0.32, 0.70, 0.68), (480, 800)),
-    # Zaun: enger auf den Doppelstabmattenzaun, der fruehere Ausschnitt zeigte
-    # ueberwiegend den Bodenstreifen. Textfrei zwischen Schriftzug und Wasserzeichen.
-    # Textfreies Band liegt zwischen 47,9 % (Ende Schriftzug) und 87,1 %
-    # (Beginn Wasserzeichen). Eng an der linken Kante, weil der Zaun dort am
-    # groessten im Bild steht; weiter rechts nimmt der Bodenstreifen ueberhand.
-    # Mehr als 336 px Breite gibt der textfreie Bereich nicht her.
-    ("ZAUNBAU1.jpg", "zaunbau-dsm"): ((0.00, 0.485, 0.28, 0.7475), (336, 480)),
+    # Zaunprojekt: Originalfoto ohne Overlay (WhatsApp 18.12.2026). Loest den
+    # alten Ausschnitt aus ZAUNBAU1.jpg ab, bei dem der Schriftzug quer ueber
+    # dem Zaun lag. Zuschnitt 4:5, ohne Himmel und ohne leeren Gehweg davor.
+    ("zaunbau-doppelstab.jpg", "zaunbau-dsm"): ((0.069, 0.18, 0.731, 0.80), (480, 800)),
     # Dachpflege: auf Dachkante und Leiter statt auf die ganze Hausfassade.
     # Die Dachflaeche selbst ist im Original nicht zu sehen (Aufnahme vom Boden).
     ("1.jpg", "dachpflege-clean"): ((0.26, 0.272, 0.60, 0.5908), (480, 800)),
 }
 
 
-def insta_crops() -> None:
-    for (name, slug), (box, breiten) in INSTA_CROPS.items():
+def zuschnitte() -> None:
+    for (name, slug), (box, breiten) in ZUSCHNITTE.items():
         im = load(name)
         l, o, r, u = box
         im = im.crop((round(im.width * l), round(im.height * o),
                       round(im.width * r), round(im.height * u)))
-        report.append(f"{name}  ->  {slug}  (textfreier Ausschnitt {im.width}x{im.height})")
+        report.append(f"{name}  ->  {slug}  (Ausschnitt {im.width}x{im.height})")
         for w in breiten:
             h = round(im.height * w / im.width)
             save_all(im.resize((w, h), Image.LANCZOS), f"{slug}-{w}")
@@ -207,7 +205,7 @@ def main() -> None:
     mark, bg = logo()
     for name, slug in PHOTOS.items():
         responsive(name, slug)
-    insta_crops()
+    zuschnitte()
     favicons()
     og_image(mark, bg)
     print("\n".join(report))
