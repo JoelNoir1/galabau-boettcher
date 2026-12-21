@@ -42,6 +42,10 @@ PHOTOS = {
     # Beide Originale sind 3:4 - gleiche Ausgabegroessen, dadurch deckungsgleiche Ausschnitte.
     "vorher-nachher-2-vorher.jpg": "vorher-2",
     "vorher-nachher-2-nachher.jpg": "nachher-2",
+    # Dachpflege-Paar (Desktop 21.12.2026). Beide 1600x1200 aus nahezu
+    # gleicher Position, dadurch deckungsgleich im Vergleichsregler.
+    "dachpflege-vorher.jpg": "dach-vorher",
+    "dachpflege-nachher.jpg": "dach-nachher",
 }
 WIDTHS = [480, 800, 1200]
 SQUARE = 600
@@ -99,9 +103,10 @@ ZUSCHNITTE = {
     # alten Ausschnitt aus ZAUNBAU1.jpg ab, bei dem der Schriftzug quer ueber
     # dem Zaun lag. Zuschnitt 4:5, ohne Himmel und ohne leeren Gehweg davor.
     ("zaunbau-doppelstab.jpg", "zaunbau-dsm"): ((0.069, 0.18, 0.731, 0.80), (480, 800)),
-    # Dachpflege: auf Dachkante und Leiter statt auf die ganze Hausfassade.
-    # Die Dachflaeche selbst ist im Original nicht zu sehen (Aufnahme vom Boden).
-    ("1.jpg", "dachpflege-clean"): ((0.26, 0.272, 0.60, 0.5908), (480, 800)),
+    # Dachpflege fuer die Projektkarte: 4:5-Ausschnitt aus dem gereinigten
+    # Dach. Loest den alten Ausschnitt aus 1.jpg ab, auf dem nur die
+    # Hausfassade zu sehen war und das Dach gar nicht im Bild lag.
+    ("dachpflege-nachher.jpg", "dachpflege-dach"): ((0.20, 0.00, 0.80, 1.00), (480, 800)),
 }
 
 
